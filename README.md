@@ -222,8 +222,6 @@ A huge thank you to all our core administrators and contributors who maintain an
 - Ditzzzy ([@OhMyDitzzy](https://github.com/OhMyDitzzy)) — *Full Stack & Bot Developer*
 - M Zain Ul Abideen ([@ZainulabdeenOfficial](https://github.com/ZainulabdeenOfficial)) — *Frontend Lead & Tooling Creator*
 - Aeon-San — *Core Systems Architect & Admin*
-- haki ([@shellhaki](https://github.com/shellhaki)) — *Systems & Security Admin*
-- Abraham ([@abrahamdw882](https://github.com/abrahamdw882)) — *Full Stack Engineer & Admin*
 
 *...and all our active members and contributors across the globe!*
 

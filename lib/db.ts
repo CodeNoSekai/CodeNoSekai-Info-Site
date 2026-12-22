@@ -133,7 +133,7 @@ const memberSchema = new mongoose.Schema(
     visibility: {
       type: String,
       enum: ['public', 'private'],
-      default: 'public',
+      default: 'private',
     },
     bio: { type: String, trim: true, default: '' },
     avatar_url: { type: String, trim: true, default: '' },
@@ -170,7 +170,7 @@ export function toPlainMember(doc: any): CommunityMemberRecord {
       ? 'admin'
       : 'member') as MemberRole,
     title: doc.title ? String(doc.title) : '',
-    visibility: doc.visibility === 'private' ? 'private' : 'public',
+    visibility: doc.visibility === 'public' ? 'public' : 'private',
     bio: doc.bio ? String(doc.bio) : '',
     avatar_url: doc.avatar_url
       ? String(doc.avatar_url)
@@ -671,6 +671,24 @@ export async function deleteApplicant(id: string): Promise<boolean> {
 /* =========================================================================
    7. COMMUNITY MEMBERS DATABASE OPERATIONS
    ========================================================================= */
+// The public site never falls back to seed profiles when its configured database
+// is unavailable or has no public rows: a previously public profile may be private now.
+export async function getPublicMembers(): Promise<CommunityMemberRecord[]> {
+  if (!process.env.MONGODB_URI && !process.env.DATABASE_URL) {
+    return inMemoryMembers.filter((member) => member.visibility === 'public').map(toPlainMember);
+  }
+
+  try {
+    if (!(await connectToDatabase())) return [];
+    const docs = await MemberModel.find({ visibility: 'public' })
+      .sort({ role: 1, name: 1 })
+      .lean();
+    return docs.filter((member) => member.visibility === 'public').map(toPlainMember);
+  } catch {
+    return [];
+  }
+}
+
 export async function getAllMembers(): Promise<CommunityMemberRecord[]> {
   const dbReady = await connectToDatabase();
 
@@ -781,7 +799,7 @@ export async function addMember(data: {
         username,
         role,
         title: data.title?.trim() || '',
-        visibility: data.visibility === 'private' ? 'private' : 'public',
+        visibility: data.visibility === 'public' ? 'public' : 'private',
         bio: data.bio?.trim() || '',
         avatar_url: username ? `https://github.com/${username}.png` : '',
         github: data.github?.trim() || username,
@@ -799,7 +817,7 @@ export async function addMember(data: {
     username,
     role,
     title: data.title?.trim() || '',
-    visibility: data.visibility === 'private' ? 'private' : 'public',
+    visibility: data.visibility === 'public' ? 'public' : 'private',
     bio: data.bio?.trim() || '',
     avatar_url: username ? `https://github.com/${username}.png` : '',
     github: data.github?.trim() || username,

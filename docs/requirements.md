@@ -156,11 +156,9 @@ The remaining owners belong in the Admin section.
 | Name              | Username             | Role  | Visibility |
 | ----------------- | -------------------- | ----- | ---------- |
 | 𝚪𝚯𝚴𝚰𝚴        | 7thRA-ONE            | Owner | Public     |
-| ABRAHAM           | abrahamdw882         | Owner | Private    |
 | Aeon-San          | Not specified        | Owner | Public     |
 | Iron Man          | IRON-M4N             | Owner | Public     |
 | Ditzzzy           | OhMyDitzzy           | Owner | Public     |
-| haki              | shellhaki            | Owner | Private    |
 | M Zain Ul Abideen | ZainulabdeenOfficial | Owner | Public     |
 
 Do not invent a GitHub username for Aeon-San.
@@ -173,31 +171,16 @@ Do not invent a GitHub username for Aeon-San.
 | ----------------- | -------------------- | ---------- |
 | Alι Aryαɴ         | AliAryanTech         | Public     |
 | Siraj             | BK9dev               | Public     |
-| ZynXx             | Crazynotdev          | Private    |
 | Daniel Scotfield  | Danscot              | Public     |
 | Tylor             | Dark-Xploit          | Public     |
-| Muhammad Ali      | Dev-Muhammad-Ali     | Private    |
-| Empire Tech Labs  | efeurhobobullish     | Private    |
 | Efeurhobo Bullish | empiretechlabs       | Public     |
 | Gul Shair         | gulshairdev          | Public     |
 | GURU SENSEI       | Guru322              | Public     |
-| Hellstar          | hllstr               | Private    |
-| ItsReimau         | itsreimau            | Private    |
-| KING DAVID        | KING-DAVIDX          | Private    |
-| Kiro Fyas Zuhdi   | KiroFyzu             | Private    |
 | Kiyo Editz        | KiyoEditz            | Public     |
-| maomaonsk         | lee-min-seo-official | Private    |
-| Kennyy            | M3264                | Private    |
-| Miftah            | miftahganzz          | Private    |
 | Muhammad Restu    | MuhammadRestu999     | Public     |
-| Ace.              | Mulandii             | Private    |
 | Nopal Mau Makan   | NopalDev1            | Public     |
-| Alex              | Paxsenix0            | Private    |
 | Ronen singha      | Ronen6999            | Public     |
-| Talha Irfan       | talhairfandev        | Private    |
-| WHITE444YT        | Wota777FF            | Private    |
 | ZEESHAN SARFRAZ   | xeeshan-zs           | Public     |
-| Yanz Dev          | yanzdeev             | Private    |
 
 ---
 

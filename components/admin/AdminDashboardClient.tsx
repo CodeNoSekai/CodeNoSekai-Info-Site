@@ -269,7 +269,7 @@ export default function AdminDashboardClient({
       }
 
       setMembers((prev) => [data.member, ...prev]);
-      showToast(`Profile for @${data.member.username || data.member.name} added to website!`, 'success');
+      showToast(`Profile for @${data.member.username || data.member.name} saved as private. Set visibility to Public only after the member opts in.`, 'success');
     } catch (err: any) {
       alert(err.message || 'Error adding profile to website.');
     } finally {
@@ -1042,7 +1042,7 @@ export default function AdminDashboardClient({
                                       onClick={() => handleAddApprovedProfile(applicant)}
                                       disabled={addingProfileId === applicant.id}
                                       className="px-2.5 py-1.5 border border-cyan-400/80 bg-cyan-400/10 text-cyan-300 font-mono text-xs font-bold hover:bg-cyan-400 hover:text-black transition-all inline-flex items-center gap-1 disabled:opacity-50 shadow-sm"
-                                      title={`Add @${cleanUser} profile to the website`}
+                                      title={`Create a private profile for @${cleanUser}`}
                                     >
                                       <UserPlus className="w-3.5 h-3.5" />
                                       <span className="hidden xl:inline">
@@ -1781,7 +1781,7 @@ export default function AdminDashboardClient({
                       <span>
                         {addingProfileId === selectedApplicant.id
                           ? 'ADDING PROFILE...'
-                          : 'ADD PROFILE TO WEBSITE'}
+                          : 'CREATE PRIVATE PROFILE'}
                       </span>
                     </button>
                   );
@@ -1885,10 +1885,10 @@ export default function AdminDashboardClient({
                   </label>
                   <select
                     name="visibility"
-                    defaultValue={editingMember?.visibility || 'public'}
+                    defaultValue={editingMember?.visibility || 'private'}
                     className="w-full p-2.5 bg-zinc-950 border border-zinc-700 text-white focus:outline-none focus:border-white"
                   >
-                    <option value="public">Public</option>
+                    <option value="public">Public (member opted in)</option>
                     <option value="private">Private</option>
                   </select>
                 </div>

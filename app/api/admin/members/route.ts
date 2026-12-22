@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
         username: cleanUsername,
         role: 'member',
         title: applicant.expertise || 'Developer Member',
-        visibility: 'public',
+        visibility: 'private',
         bio:
           applicant.message ||
           `CodeNoSekai collective developer. Experience: ${applicant.experience || 1} year(s).`,
@@ -114,7 +114,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: `Profile for @${cleanUsername} (${applicant.name}) added to website successfully!`,
+        message: `Profile for @${cleanUsername} (${applicant.name}) created as private.`,
         member: newMember,
       });
     }

@@ -12,9 +12,9 @@ export default function StatsBar({
 }: StatsBarProps) {
   const stats = [
     {
-      label: 'COMMUNITY MEMBERS',
+      label: 'PUBLIC PROFILES',
       value: `${totalMembers}`,
-      sub: 'Verified Engineers',
+      sub: 'Listed Community Members',
       icon: Users,
       color: 'text-accent-green',
     },

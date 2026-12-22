@@ -2,14 +2,13 @@ import React from 'react';
 import Image from 'next/image';
 import { Shield, ExternalLink, User } from 'lucide-react';
 import GithubIcon from '@/components/ui/GithubIcon';
-import { ADMINS, Member } from '@/data/members';
+import type { Member } from '@/data/members';
 
 interface AdminsGridProps {
-  admins?: Member[];
+  admins: Member[];
 }
 
-export default function AdminsGrid({ admins }: AdminsGridProps = {}) {
-  const displayAdmins = admins && admins.length > 0 ? admins : ADMINS;
+export default function AdminsGrid({ admins }: AdminsGridProps) {
 
   return (
     <section id="admins" className="py-16 border-b-2 border-border">
@@ -32,7 +31,7 @@ export default function AdminsGrid({ admins }: AdminsGridProps = {}) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {displayAdmins.map((admin, idx) => (
+          {admins.map((admin, idx) => (
             <AdminCard key={idx} admin={admin} />
           ))}
         </div>

@@ -146,7 +146,7 @@ export default function JoinPage() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="e.g. Alex Vance"
+                      placeholder="e.g. Alex Developer"
                       className="w-full px-4 py-2.5 bg-background border border-zinc-700 font-mono text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-colors"
                     />
                   </div>

@@ -2,33 +2,24 @@
 
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { Search, ExternalLink, User, Filter, Users } from 'lucide-react';
+import { Search, ExternalLink, User } from 'lucide-react';
 import GithubIcon from '@/components/ui/GithubIcon';
-import { MEMBERS, Member } from '@/data/members';
+import type { Member } from '@/data/members';
 
 interface MembersDirectoryProps {
-  members?: Member[];
+  members: Member[];
 }
 
-export default function MembersDirectory({ members }: MembersDirectoryProps = {}) {
+export default function MembersDirectory({ members }: MembersDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterVisibility, setFilterVisibility] = useState<'all' | 'public' | 'private'>('all');
+  const query = searchQuery.trim().toLowerCase();
 
-  const sourceMembers = members && members.length > 0 ? members : MEMBERS;
-
-  const filteredMembers = useMemo(() => {
-    return sourceMembers.filter((m) => {
-      const matchesSearch =
-        m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (m.username && m.username.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (m.title && m.title.toLowerCase().includes(searchQuery.toLowerCase()));
-
-      const matchesFilter =
-        filterVisibility === 'all' || m.visibility === filterVisibility;
-
-      return matchesSearch && matchesFilter;
-    });
-  }, [sourceMembers, searchQuery, filterVisibility]);
+  const filteredMembers = useMemo(
+    () => members.filter((m) =>
+      [m.name, m.username, m.title].some((value) => value?.toLowerCase().includes(query)),
+    ),
+    [members, query],
+  );
 
   return (
     <section id="members" className="py-16 md:py-24 border-b-2 border-border bg-surface/20">
@@ -46,11 +37,11 @@ export default function MembersDirectory({ members }: MembersDirectoryProps = {}
               Community Members
             </h2>
             <p className="font-mono text-xs text-zinc-400 mt-1">
-              Active developers, engineers, and creators registered with CodeNoSekai.
+              Developers, engineers, and creators with public CodeNoSekai profiles.
             </p>
           </div>
 
-          {/* Search & Filter Bar */}
+          {/* Search Bar */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative min-w-[260px]">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
@@ -63,38 +54,6 @@ export default function MembersDirectory({ members }: MembersDirectoryProps = {}
               />
             </div>
 
-            <div className="flex border border-zinc-700 bg-surface p-1">
-              <button
-                onClick={() => setFilterVisibility('all')}
-                className={`px-3 py-1 font-mono text-xs uppercase font-bold transition-colors ${
-                  filterVisibility === 'all'
-                    ? 'bg-white text-black'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                All ({MEMBERS.length})
-              </button>
-              <button
-                onClick={() => setFilterVisibility('public')}
-                className={`px-3 py-1 font-mono text-xs uppercase font-bold transition-colors ${
-                  filterVisibility === 'public'
-                    ? 'bg-white text-black'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                Public
-              </button>
-              <button
-                onClick={() => setFilterVisibility('private')}
-                className={`px-3 py-1 font-mono text-xs uppercase font-bold transition-colors ${
-                  filterVisibility === 'private'
-                    ? 'bg-white text-black'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                Private
-              </button>
-            </div>
           </div>
         </div>
 
@@ -102,17 +61,18 @@ export default function MembersDirectory({ members }: MembersDirectoryProps = {}
         {filteredMembers.length === 0 ? (
           <div className="border border-zinc-800 bg-surface p-12 text-center">
             <p className="font-mono text-sm text-zinc-400">
-              No community members found matching &quot;{searchQuery}&quot;.
+              {members.length === 0
+                ? 'No public member profiles to show.'
+                : <>No public profiles found matching &quot;{searchQuery}&quot;.</>}
             </p>
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setFilterVisibility('all');
-              }}
-              className="mt-4 font-mono text-xs text-accent-green hover:underline"
-            >
-              Reset Filters
-            </button>
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="mt-4 font-mono text-xs text-accent-green hover:underline"
+              >
+                Clear Search
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -124,7 +84,7 @@ export default function MembersDirectory({ members }: MembersDirectoryProps = {}
 
         <div className="mt-8 font-mono text-xs text-zinc-500 flex items-center justify-between">
           <span>
-            SHOWING {filteredMembers.length} OF {MEMBERS.length} COMMUNITY MEMBERS
+            SHOWING {filteredMembers.length} OF {members.length} COMMUNITY MEMBERS
           </span>
           <span className="text-zinc-400">AVATARS SOURCE: GITHUB API</span>
         </div>
