@@ -114,7 +114,7 @@ export const MEMBERS: Member[] = [
     name: 'Muhammad Restu',
     username: 'MuhammadRestu999',
     role: 'member',
-    title: 'Frontend Developer',
+    title: 'Backend Developer',
     visibility: 'public',
   },
   {
