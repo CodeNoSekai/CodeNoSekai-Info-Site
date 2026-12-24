@@ -39,7 +39,7 @@
     "express-rate-limit": "^7.5.1",
     "framer-motion": "^13.5.0",
     "lucide-react": "^1.49.0",
-    "mongoose": "^9.10.3",
+    "mongoose": "^9.13.6",
     "next": "^15.5.27",
     "node-fetch": "^3.3.2",
     "postcss": "^8.5.28",
